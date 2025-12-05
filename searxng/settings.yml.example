@@ -1,0 +1,14 @@
+use_default_settings: true
+server:
+  secret_key: "change_me_to_random_hex" # Change this!
+  limiter: false
+  image_proxy: true
+ui:
+  static_use_hash: true
+search:
+  safe_search: 0
+  autocomplete: ""
+  default_lang: ""
+  formats:
+    - html
+    - json

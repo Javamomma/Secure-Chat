@@ -1,0 +1,31 @@
+version: '3.4'
+
+services:
+  searxng:
+    image: searxng/searxng:latest
+    container_name: searxng
+    restart: always
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./searxng:/etc/searxng
+    environment:
+      - SEARXNG_BASE_URL=http://localhost:8080/
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETGID
+      - SETUID
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "1m"
+        max-file: "1"
+
+  api:
+    volumes:
+      - ./librechat.yaml:/app/librechat.yaml
+      - ./logs:/app/api/logs
+    environment:
+      - SEARXNG_QUERY_URL=http://searxng:8080

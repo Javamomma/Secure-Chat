@@ -1,0 +1,17 @@
+version: 1.1.4
+
+cache: true
+
+endpoints:
+  custom:
+    - name: "OpenRouter"
+      apiKey: "${OPENROUTER_KEY}"
+      baseURL: "https://openrouter.ai/api/v1"
+      models:
+        default: ["anthropic/claude-3.5-sonnet", "google/gemini-pro-1.5", "meta-llama/llama-3-70b-instruct"]
+        fetch: true
+      titleModel: "meta-llama/llama-3-70b-instruct"
+      summarize: true
+      summaryModel: "meta-llama/llama-3-70b-instruct"
+      forcePrompt: false
+      modelDisplayLabel: "OpenRouter"
